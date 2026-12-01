@@ -21,6 +21,9 @@ session:
   cookies:
     - domain: "{{ vault_domain }}"
       authelia_url: "https://auth.{{ vault_domain }}"
+      expiration: 12h
+      inactivity: 2h
+      remember_me: 1M
 storage:
   encryption_key: "{{ vault_authelia_storage_encryption_key }}"
   local:
