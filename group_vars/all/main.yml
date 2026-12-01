@@ -38,7 +38,7 @@ lxc_services:
     ip: 192.168.0.8
     cores: 2
     memory: 2048
-    disk: 30G
+    disk: 50G
     node: pve2
     apps: [home_assistant, ollama, paperless_ngx]
 
