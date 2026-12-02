@@ -1,5 +1,5 @@
 # Static route for the main Dockhand on ansible_control (CT100).
-# Dockhand has its own login, so no Authelia middleware.
+# Gated behind Authelia SSO (two_factor via the wildcard rule), on top of Dockhand's own login.
 http:
   routers:
     dockhand:
@@ -7,6 +7,8 @@ http:
       entrypoints:
         - websecure
       service: dockhand
+      middlewares:
+        - authelia@docker
       tls:
         certResolver: letsencrypt
 
