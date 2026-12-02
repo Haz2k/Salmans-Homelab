@@ -21,7 +21,7 @@ Repo: github.com/Haz2k/Salmans-Homelab (branch Main). Last reviewed: 2026-11-19.
 | pihole | 101 | 192.168.0.4 | |
 | core_stack | 102 | 192.168.0.5 | Traefik, Authelia, Vaultwarden, DuckDNS |
 | monitoring_stack | 104 | 192.168.0.7 | Prometheus, Grafana, Uptime Kuma, Homepage |
-| automation_stack | 105 | 192.168.0.8 (pve2) | Home Assistant, Ollama, Paperless |
+| automation_stack | 105 | 192.168.0.8 (pve2) | Home Assistant, Ollama |
 | receipts_stack | 106 | 192.168.0.9 (pve2) | |
 | photos_stack | 107 | 192.168.0.10 | Immich + Nextcloud |
 | sandbox | 108 | 192.168.0.11 | Frigate, test apps (managed from Dockhand) |
@@ -79,7 +79,7 @@ growing an existing disk is a manual `pct resize`.
 ## Manual first-run steps (not automated)
 
 - Dockhand admin, Frigate admin (password is printed once in `docker logs frigate`: change it), Immich,
-  Nextcloud 2FA, Home Assistant, Paperless, Vaultwarden, Pi-hole first logins.
+  Nextcloud 2FA, Home Assistant, Vaultwarden, Pi-hole first logins.
 - Router: only 80/443 forwarded, to Traefik (192.168.0.5). Nothing for 8006, 22 or 2376.
 - Pi-hole local DNS entries must match real service IPs (a stale entry once broke household DNS).
 

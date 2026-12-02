@@ -12,7 +12,7 @@ SLUG = "homepage"
 
 PUBLIC = {  # name -> subdomain (checked through Traefik from outside)
     "Immich": "photos", "Nextcloud": "cloud/status.php", "Frigate": "frigate",
-    "Vaultwarden": "vault", "Authelia": "auth", "Paperless": "paperless",
+    "Vaultwarden": "vault", "Authelia": "auth",
     "Home Assistant": "ha", "Grafana": "grafana", "Dockhand": "dockhand",
     "Receipts": "receipts", "Speedtest": "speedtest", "Homepage": "homepage",
 }

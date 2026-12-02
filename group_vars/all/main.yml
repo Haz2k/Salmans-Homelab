@@ -40,7 +40,7 @@ lxc_services:
     memory: 2048
     disk: 50G
     node: pve2
-    apps: [home_assistant, ollama, paperless_ngx]
+    apps: [home_assistant, ollama]
 
   receipts_stack:
     ctid: 106

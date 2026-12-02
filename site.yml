@@ -74,7 +74,7 @@
   roles:
     - monitoring_stack
 
-- name: Deploy automation stack (Home Assistant, Ollama, Paperless-NGX)
+- name: Deploy automation stack (Home Assistant, Ollama)
   hosts: automation_stack
   become: true
   tags: [automation_stack]

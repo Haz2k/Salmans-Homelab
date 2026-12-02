@@ -47,7 +47,7 @@
         update_stack_name: monitoring_stack
         update_stack_dir: /opt/monitoring_stack
 
-- name: Update automation_stack (Home Assistant, Ollama, Paperless-NGX)
+- name: Update automation_stack (Home Assistant, Ollama)
   hosts: automation_stack
   become: true
   tags: [automation_stack]

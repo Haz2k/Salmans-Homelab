@@ -20,15 +20,6 @@
           url: https://cloud.{{ vault_domain }}
           username: {{ vault_nextcloud_admin_user | to_json }}
           password: {{ vault_nextcloud_admin_password | to_json }}
-    - Paperless-ngx:
-        href: https://paperless.{{ vault_domain }}
-        icon: paperless-ngx.png
-        description: Documents
-        siteMonitor: https://paperless.{{ vault_domain }}
-        widget:
-          type: paperlessngx
-          url: http://{{ lxc_services.automation_stack.ip }}:8000
-          key: {{ vault_homepage_paperless_token | to_json }}
     - Home Assistant:
         href: https://ha.{{ vault_domain }}
         icon: home-assistant.png

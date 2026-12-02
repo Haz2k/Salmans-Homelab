@@ -11,22 +11,9 @@ http:
         - authelia@docker
       tls:
         certResolver: letsencrypt
-    paperless:
-      rule: "Host(`paperless.{{ vault_domain }}`)"
-      entrypoints:
-        - websecure
-      service: paperless
-      middlewares:
-        - authelia@docker
-      tls:
-        certResolver: letsencrypt
 
   services:
     homeassistant:
       loadBalancer:
         servers:
           - url: "http://{{ lxc_services.automation_stack.ip }}:8123"
-    paperless:
-      loadBalancer:
-        servers:
-          - url: "http://{{ lxc_services.automation_stack.ip }}:8000"

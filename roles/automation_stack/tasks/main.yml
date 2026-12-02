@@ -1,10 +1,10 @@
 ---
-# automation_stack — Home Assistant, Ollama, Paperless-NGX.
+# automation_stack — Home Assistant, Ollama.
+# (Paperless-NGX removed Dec 2026; its data stays in /opt/automation_stack/paperless until deleted by hand.)
 #
 # Sourcing:
 #   Home Assistant: https://www.home-assistant.io/installation/linux#install-home-assistant-container
 #   Ollama:          https://github.com/ollama/ollama (Docker section in README)
-#   Paperless-NGX:   https://docs.paperless-ngx.com/setup/#docker
 
 - name: Create automation_stack directory
   ansible.builtin.file:
@@ -22,3 +22,4 @@
   community.docker.docker_compose_v2:
     project_src: /opt/automation_stack
     state: present
+    remove_orphans: true
