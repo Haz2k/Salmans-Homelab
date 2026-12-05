@@ -18,7 +18,7 @@
   args:
     executable: /bin/bash
   loop:
-    - { id: backup-pve1, node: pve1, storage: "{{ backup_storage_id }}", vmids: "100,101,102,104,107", schedule: "02:00" }
+    - { id: backup-pve1, node: pve1, storage: "{{ backup_storage_id }}", vmids: "100,101,102,104,107,109", schedule: "02:00" }
     - { id: backup-pve2, node: pve2, storage: marketing-storage, vmids: "105,106", schedule: "02:30" }
 
 - name: Nightly Immich photo copy to pve2 (no --delete, so removed photos stay in the copy)

@@ -123,8 +123,8 @@
   roles:
     - backups
 
-- name: Deploy Frigate (sandbox, test stream first)
-  hosts: sandbox
+- name: Deploy Frigate + Mosquitto (CT109)
+  hosts: frigate
   become: true
   tags: [frigate]
   roles:

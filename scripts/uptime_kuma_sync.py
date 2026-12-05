@@ -19,7 +19,7 @@ PUBLIC = {  # name -> subdomain (checked through Traefik from outside)
 DIRECT = {  # name -> direct LAN URL (works even if DNS or Traefik is down)
     "Pi-hole (direct)": "http://192.168.0.4:8081/admin",
     "Semaphore (direct)": "http://192.168.0.3:3000",
-    "Frigate (direct)": "http://192.168.0.11:5000",
+    "Frigate (direct)": "http://192.168.0.12:5000",
 }
 PING = {"Proxmox pve1": "192.168.0.100", "Proxmox pve2": "192.168.0.150"}
 

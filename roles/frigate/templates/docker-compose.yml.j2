@@ -1,9 +1,23 @@
 services:
+  mosquitto:
+    image: {{ mosquitto_image }}
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # MQTT: LAN only (Frigate, Home Assistant)
+    volumes:
+      - /opt/frigate/mosquitto/config:/mosquitto/config
+      - /opt/frigate/mosquitto/data:/mosquitto/data
+
   frigate:
     image: ghcr.io/blakeblackshear/frigate:0.18.3
     container_name: frigate
     restart: unless-stopped
+    depends_on:
+      - mosquitto
     shm_size: "256mb"
+    env_file:
+      - /opt/frigate/.env
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
     volumes:

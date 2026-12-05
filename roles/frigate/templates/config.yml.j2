@@ -1,5 +1,9 @@
 mqtt:
-  enabled: false
+  enabled: true
+  host: mosquitto
+  port: 1883
+  user: "{FRIGATE_MQTT_USER}"
+  password: "{FRIGATE_MQTT_PASSWORD}"
 
 detectors:
   ov:
@@ -19,19 +23,20 @@ ffmpeg:
 
 go2rtc:
   streams:
-    # Synthetic test pattern: no camera needed. Replace with a real camera's
-    # rtsp:// URL later.
-    test: "ffmpeg:virtual?video=testsrc&size=1280x720#video=h264"
+    cam1: "rtsp://{FRIGATE_CAM1_USER}:{FRIGATE_CAM1_PASS}@192.168.0.184:81/Cam1"
 
 cameras:
-  test:
+  cam1:
     ffmpeg:
       inputs:
-        - path: rtsp://127.0.0.1:8554/test
+        - path: rtsp://127.0.0.1:8554/cam1
           input_args: preset-rtsp-restream
           roles:
             - detect
+            - record
     detect:
-      width: 1280
-      height: 720
       fps: 5
+    record:
+      enabled: true
+    snapshots:
+      enabled: true

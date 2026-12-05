@@ -1,4 +1,4 @@
-# Frigate on the sandbox CT (CT108). Backend is Frigate's authenticated HTTPS
+# Frigate on its own CT (CT109). Backend is Frigate's authenticated HTTPS
 # port (8971, self-signed cert), so Traefik skips certificate verification
 # for this one backend. Frigate has its own login, so no Authelia.
 http:
@@ -16,7 +16,7 @@ http:
       loadBalancer:
         serversTransport: frigate-insecure
         servers:
-          - url: "https://{{ lxc_services.sandbox.ip | default('192.168.0.11') }}:8971"
+          - url: "https://{{ lxc_services.frigate.ip | default('192.168.0.12') }}:8971"
 
   serversTransports:
     frigate-insecure:

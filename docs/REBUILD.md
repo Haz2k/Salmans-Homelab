@@ -24,7 +24,8 @@ Repo: github.com/Haz2k/Salmans-Homelab (branch Main). Last reviewed: 2026-11-19.
 | automation_stack | 105 | 192.168.0.8 (pve2) | Home Assistant, Ollama |
 | receipts_stack | 106 | 192.168.0.9 (pve2) | |
 | photos_stack | 107 | 192.168.0.10 | Immich + Nextcloud |
-| sandbox | 108 | 192.168.0.11 | Frigate, test apps (managed from Dockhand) |
+| sandbox | 108 | 192.168.0.11 | Test apps + old Frigate test instance (managed from Dockhand) |
+| frigate | 109 | 192.168.0.12 | Frigate NVR + Mosquitto (MQTT) |
 
 CT sizes, bind mounts and the Frigate GPU passthrough are declared in `group_vars/all/main.yml`
 (`lxc_services`) and applied by the `proxmox_lxc_provision` role. Disk sizes only apply at CT creation:

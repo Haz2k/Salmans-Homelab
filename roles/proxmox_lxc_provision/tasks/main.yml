@@ -16,7 +16,7 @@
   loop: "{{ lxc_services | dict2items }}"
   loop_control:
     label: "{{ item.key }}"
-  tags: &lxc_tags [pihole, core_stack, monitoring_stack, automation_stack, receipts_stack, photos_stack, sandbox]
+  tags: &lxc_tags [pihole, core_stack, monitoring_stack, automation_stack, receipts_stack, photos_stack, sandbox, frigate]
 
 - name: Put the control node's public key on each node that needs a new CT
   ansible.builtin.copy:

@@ -1,15 +1,66 @@
 ---
-# frigate
+# frigate (CT109): Frigate NVR + Mosquitto MQTT broker.
 #
-# FIRST INSTALL ONLY: the config is never overwritten, so edits made in
-# Frigate's own config editor (UI) survive playbook re-runs.
-# Needs on the LXC (set from the Proxmox host): /dev/dri/renderD128 passthrough
-# (dev0) and /media/frigate bind mount (mp0).
+# FIRST INSTALL ONLY: config.yml and docker-compose.yml are never overwritten,
+# so edits made in Frigate's UI or Dockhand survive playbook re-runs.
+# Secrets (camera login, MQTT login) come from the vault into /opt/frigate/.env
+# (mode 0600) and reach Frigate as {FRIGATE_*} variables; none are in git.
+# Needs on the LXC (set by the provision role): /dev/dri/renderD128 (dev0)
+# and /media/frigate bind mount (mp0).
 - name: Create frigate directories
   ansible.builtin.file:
-    path: /opt/frigate/config
+    path: "{{ item.path }}"
     state: directory
     mode: "0755"
+    owner: "{{ item.owner | default(omit) }}"
+    group: "{{ item.owner | default(omit) }}"
+  loop:
+    - { path: /opt/frigate/config }
+    - { path: /opt/frigate/mosquitto/config, owner: "1883" }
+    - { path: /opt/frigate/mosquitto/data, owner: "1883" }
+
+- name: Mosquitto config (no anonymous access)
+  ansible.builtin.copy:
+    dest: /opt/frigate/mosquitto/config/mosquitto.conf
+    mode: "0644"
+    content: |
+      listener 1883
+      allow_anonymous false
+      password_file /mosquitto/config/passwd
+      persistence true
+      persistence_location /mosquitto/data/
+
+- name: Create the Mosquitto password file (first install only)
+  ansible.builtin.command:
+    argv:
+      - docker
+      - run
+      - --rm
+      - -v
+      - /opt/frigate/mosquitto/config:/mosquitto/config
+      - "{{ mosquitto_image }}"
+      - mosquitto_passwd
+      - -b
+      - -c
+      - /mosquitto/config/passwd
+      - "{{ vault_mqtt_user }}"
+      - "{{ vault_mqtt_password }}"
+    creates: /opt/frigate/mosquitto/config/passwd
+  no_log: true
+
+- name: Mosquitto password file ownership
+  ansible.builtin.file:
+    path: /opt/frigate/mosquitto/config/passwd
+    owner: "1883"
+    group: "1883"
+    mode: "0600"
+
+- name: Template frigate secrets env file
+  ansible.builtin.template:
+    src: env.j2
+    dest: /opt/frigate/.env
+    mode: "0600"
+  no_log: true
 
 - name: Template frigate config (first install only)
   ansible.builtin.template:
@@ -18,14 +69,14 @@
     mode: "0644"
     force: false
 
-- name: Template frigate compose file
+- name: Template frigate compose file (first install only)
   ansible.builtin.template:
     src: docker-compose.yml.j2
     dest: /opt/frigate/docker-compose.yml
     mode: "0644"
     force: false
 
-- name: Start frigate
+- name: Start frigate + mosquitto
   community.docker.docker_compose_v2:
     project_src: /opt/frigate
     state: present
