@@ -96,21 +96,6 @@ lxc_services:
     mounts:
       - { slot: 0, host: /mnt/pve/storage/frigate-cam, ct: /media/frigate }
 
-  frigate:
-    ctid: 109
-    ip: 192.168.0.12
-    cores: 2
-    memory: 3072
-    disk: 20G
-    node: pve1
-    apps: [frigate, mosquitto]
-    host_dirs:
-      - { path: /mnt/pve/storage/frigate-cam, owner: "100000" }
-    devices:
-      - { slot: 0, path: /dev/dri/renderD128, gid: 104 }
-    mounts:
-      - { slot: 0, host: /mnt/pve/storage/frigate-cam, ct: /media/frigate }
-
   ansible_control:
     ctid: 100
     ip: 192.168.0.3
