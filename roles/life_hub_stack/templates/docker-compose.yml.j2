@@ -30,3 +30,16 @@ services:
       - /opt/life_hub_stack/google-sa.json:/secrets/google-sa.json:ro
     ports:
       - "8000:8000"
+
+  lifehub-bot:
+    build: /opt/life_hub_stack/app
+    container_name: lifehub-bot
+    restart: unless-stopped
+    command: ["python", "-m", "app.bot"]
+    depends_on:
+      - lifehub-app
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_OWNER_ID: ${TELEGRAM_OWNER_ID}
+      DIGEST_TIME: "07:00"
+      TIMEZONE: America/New_York
