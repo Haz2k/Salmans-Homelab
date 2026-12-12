@@ -96,6 +96,15 @@ lxc_services:
     mounts:
       - { slot: 0, host: /mnt/pve/storage/frigate-cam, ct: /media/frigate }
 
+  life_hub:
+    ctid: 110
+    ip: 192.168.0.13
+    cores: 2
+    memory: 2048
+    disk: 20G
+    node: pve2
+    apps: [life_hub]
+
   ansible_control:
     ctid: 100
     ip: 192.168.0.3

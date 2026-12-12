@@ -1,0 +1,45 @@
+---
+# Life Hub (CT110): FastAPI + Postgres. The Google key lives only on CT100
+# at /root/secrets/lifehub-google-sa.json, never in this public repo.
+- name: Ensure life_hub directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /opt/life_hub_stack
+    - /opt/life_hub_stack/app
+    - /opt/life_hub_stack/postgres
+
+- name: Copy app source
+  ansible.builtin.copy:
+    src: life-hub-app/
+    dest: /opt/life_hub_stack/app/
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Copy the Google service account key
+  ansible.builtin.copy:
+    src: /root/secrets/lifehub-google-sa.json
+    dest: /opt/life_hub_stack/google-sa.json
+    mode: "0600"
+  no_log: true
+
+- name: Template env file
+  ansible.builtin.template:
+    src: env.j2
+    dest: /opt/life_hub_stack/.env
+    mode: "0600"
+  no_log: true
+
+- name: Template docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/life_hub_stack/docker-compose.yml
+    mode: "0644"
+
+- name: Deploy life_hub
+  community.docker.docker_compose_v2:
+    project_src: /opt/life_hub_stack
+    state: present
+    build: always

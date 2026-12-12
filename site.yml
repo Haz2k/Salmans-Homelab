@@ -28,7 +28,7 @@
 - name: Install Docker on the app-hosting LXCs
   hosts: lxc_hosts
   become: true
-  tags: [init, docker, receipts_stack]
+  tags: [init, docker, receipts_stack, life_hub]
   roles:
     - docker
 
@@ -42,7 +42,7 @@
 - name: Install Hawser agents on every other app LXC
   hosts: lxc_hosts:!ansible_control
   become: true
-  tags: [init, hawser]
+  tags: [init, hawser, life_hub]
   roles:
     - hawser
 
@@ -101,6 +101,13 @@
   tags: [receipts_stack]
   roles:
     - receipts_stack
+
+- name: Deploy Life Hub (CT110)
+  hosts: life_hub
+  become: true
+  tags: [life_hub]
+  roles:
+    - life_hub_stack
 
 - name: Deploy Immich (photos) with the existing library and database dump
   hosts: photos_stack

@@ -1,0 +1,19 @@
+# Static route for life_hub — separate LXC from Traefik.
+# Gated behind Authelia SSO.
+http:
+  routers:
+    lifehub:
+      rule: "Host(`hub.{{ vault_domain }}`)"
+      entrypoints:
+        - websecure
+      service: lifehub
+      middlewares:
+        - authelia@docker
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    lifehub:
+      loadBalancer:
+        servers:
+          - url: "http://{{ lxc_services.life_hub.ip }}:8000"

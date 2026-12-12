@@ -14,7 +14,7 @@ PUBLIC = {  # name -> subdomain (checked through Traefik from outside)
     "Immich": "photos", "Nextcloud": "cloud/status.php", "Frigate": "frigate",
     "Vaultwarden": "vault", "Authelia": "auth",
     "Home Assistant": "ha", "Grafana": "grafana", "Dockhand": "dockhand",
-    "Receipts": "receipts", "Speedtest": "speedtest", "Homepage": "homepage",
+    "Receipts": "receipts", "Life Hub": "hub", "Speedtest": "speedtest", "Homepage": "homepage",
 }
 DIRECT = {  # name -> direct LAN URL (works even if DNS or Traefik is down)
     "Pi-hole (direct)": "http://192.168.0.4:8081/admin",
