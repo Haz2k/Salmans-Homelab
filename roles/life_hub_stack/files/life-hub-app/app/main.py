@@ -3,10 +3,14 @@ import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 
+import os
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 
 from . import gcal
-from .database import Base, Event, SessionLocal, engine
+from .database import Base, Checkin, Event, SessionLocal, engine
 
 
 def _loop():
@@ -41,7 +45,6 @@ def health():
     return {"ok": True, "calendar": gcal.status}
 
 
-@app.get("/")
 @app.get("/api/today")
 def today():
     return _agenda(1)
@@ -55,3 +58,31 @@ def week():
 @app.post("/api/sync")
 def sync_now():
     return gcal.sync()
+
+
+class CheckinIn(BaseModel):
+    done: str
+    quran: str
+    passed: str
+    rating: int = Field(ge=1, le=5)
+
+
+@app.post("/api/checkins")
+def add_checkin(c: CheckinIn):
+    today = datetime.now(gcal.TZ).date()
+    with SessionLocal.begin() as db:
+        db.add(Checkin(week_of=today - timedelta(days=today.weekday()), **c.model_dump()))
+    return {"saved": True}
+
+
+@app.get("/api/checkins")
+def list_checkins():
+    with SessionLocal() as db:
+        rows = db.query(Checkin).order_by(Checkin.id.desc()).limit(26).all()
+        return [{"week_of": r.week_of.isoformat(), "done": r.done, "quran": r.quran,
+                 "passed": r.passed, "rating": r.rating} for r in rows]
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "index.html"))
