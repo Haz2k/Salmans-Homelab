@@ -28,3 +28,11 @@ class Checkin(Base):
     passed = Column(Text, nullable=False)
     rating = Column(Integer, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class Reminder(Base):
+    __tablename__ = "reminders"
+    id = Column(Integer, primary_key=True)
+    title = Column(String, nullable=False)
+    due_at = Column(DateTime)  # local wall-clock time (America/New_York)
+    done = Column(Boolean, nullable=False, default=False)

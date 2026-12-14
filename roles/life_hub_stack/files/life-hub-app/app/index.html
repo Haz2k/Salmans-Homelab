@@ -1,44 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Life Hub</title>
-<style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f27;--mut:#6b7280;--acc:#2f7d6b;--line:#e5e7eb;--now:#e8f4f0;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#e8eaed;--mut:#9aa3af;--acc:#5fc4aa;--line:#262b33;--now:#173229;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{margin:0;font-size:22px}h2{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.wide{grid-column:1/-1}
-button{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
-.ev{display:flex;gap:12px;padding:7px 8px;border-radius:8px}.ev.now{background:var(--now)}
-.t{color:var(--mut);min-width:118px;font-variant-numeric:tabular-nums}.day{margin:14px 0 4px;font-weight:600}.day:first-of-type{margin-top:0}
-.mut{color:var(--mut)}.dots{color:var(--acc);letter-spacing:2px}.ck{padding:10px 0;border-top:1px solid var(--line)}.ck:first-of-type{border:0}
-</style></head><body><main>
-<header><h1>Life Hub</h1><span><span id="st" class="mut"></span> <button id="sync">Sync now</button></span></header>
-<section class="card"><h2>Today</h2><div id="today"></div></section>
-<section class="card"><h2>This week</h2><div id="week"></div></section>
-<section class="card wide"><h2>Weekly check-ins</h2><div id="ck"></div></section>
-</main><script>
-const $=id=>document.getElementById(id),D=s=>new Date(s);
-const tm=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function ev(e){const s=D(e.start),n=D(e.end),now=new Date(),r=el('div','ev'+(s<=now&&now<n?' now':''));
- r.append(el('span','t',e.all_day?'All day':tm(s)+' – '+tm(n)),el('span','',e.title+(e.location?' · '+e.location:'')));return r}
-async function j(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
-async function load(){
- try{const t=await j('/api/today');$('today').replaceChildren(...(t.length?t.map(ev):[el('div','mut','Nothing scheduled.')]));
- const w=await j('/api/week'),box=[];let last='';
- w.forEach(e=>{const d=D(e.start).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'});if(d!==last){last=d;box.push(el('div','day',d))}box.push(ev(e))});
- $('week').replaceChildren(...(box.length?box:[el('div','mut','Nothing scheduled.')]));
- const h=await j('/health');$('st').textContent=h.calendar.error?'Sync error':'Synced '+tm(D(h.calendar.last_success));
- const c=await j('/api/checkins');
- $('ck').replaceChildren(...(c.length?c.map(x=>{const r=el('div','ck');
-  r.append(el('div','day','Week of '+D(x.week_of+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'})+'  '),
-  Object.assign(el('span','dots','●'.repeat(x.rating)+'○'.repeat(5-x.rating)),{}),
-  el('div','mut','Done: '+x.done),el('div','mut','Quran: '+x.quran),el('div','mut','Passed: '+x.passed));return r}):[el('div','mut','No check-ins yet. Your first one comes Sunday 8 PM.')]));
- }catch(e){$('st').textContent='Offline'}}
-$('sync').onclick=async()=>{$('st').textContent='Syncing…';await fetch('/api/sync',{method:'POST'});load()};
-load();setInterval(load,60000);
-</script></body></html>
+<link rel="manifest" href="/static/manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="/static/ui.css">
+</head><body>
+<nav aria-label="Apps"><a href="/" aria-current="page">Home</a><a id="nh">Hifth</a><a id="nr">Receipts</a></nav>
+<main>
+<header><h1 id="date"></h1><p class="soft"><span id="st"></span> <button id="sync">Sync now</button></p></header>
+<section class="card"><h2>Today</h2><ul class="rail" id="today"></ul></section>
+<section class="card"><h2>What’s due</h2><div id="due"></div>
+<p><input id="title" aria-label="Reminder" placeholder="New task or reminder" maxlength="200"><input id="when" type="datetime-local" aria-label="Due (optional)">
+<button class="primary" id="add">Add reminder</button> <button id="cancel" hidden>Cancel</button></p></section>
+<section class="card"><h2>Upcoming</h2><div id="week"></div></section>
+<section class="card"><h2>Hifth and spend</h2><p class="soft">These fill in when Hifth v2 and Ledger v2 are built. For now, open them from the menu.</p></section>
+<section class="card wide"><h2>Check-ins</h2><div id="ck"></div></section>
+</main>
+<script src="/static/home.js"></script>
+</body></html>

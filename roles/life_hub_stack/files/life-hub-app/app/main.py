@@ -9,7 +9,9 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from . import gcal
+from fastapi.staticfiles import StaticFiles
+
+from . import gcal, home
 from .database import Base, Checkin, Event, SessionLocal, engine
 
 
@@ -27,6 +29,8 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Life Hub", lifespan=lifespan)
+app.include_router(home.router)
+app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 
 def _agenda(days):
