@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -93,6 +93,15 @@ def hifth_page():
     return FileResponse(os.path.join(os.path.dirname(__file__), "static", "hifth.html"))
 
 
+@app.middleware("http")
+async def revalidate(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"  # browsers must check for a newer file
+    return response
+
+
 @app.get("/", include_in_schema=False)
-def index():
+def index(request: Request):
+    if request.headers.get("host", "").startswith("hifth."):
+        return hifth_page()
     return FileResponse(os.path.join(os.path.dirname(__file__), "index.html"))

@@ -3,7 +3,9 @@ function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.classN
 const today=()=>new Date().toLocaleDateString('en-CA');
 const nice=d=>new Date(d+'T12:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
 const SECTIONS=[['new','New'],['wajh','Wajh'],['review','Review']], STATUSES=[['passed','Passed','p'],['weak','Weak','w'],['failed','Failed','f']];
-$('nr').href=location.protocol+'//'+location.hostname.replace(/^hub\./,'receipts.');
+const site=s=>location.protocol+'//'+location.hostname.replace(/^(hub|hifth)\./,s+'.');
+$('nr').href=site('receipts');
+if(location.hostname.startsWith('hifth.'))$('nh').href=site('hub');
 let month=today().slice(0,7), id=null, status={}, rows=[];
 
 for(const [k,label] of SECTIONS){

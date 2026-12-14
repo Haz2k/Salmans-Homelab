@@ -64,11 +64,8 @@ services:
     volumes:
       - /opt/core_stack/hifth-tracker/data:/data
     labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.hifth-tracker.rule=Host(`hifth.{{ vault_domain }}`)"
-      - "traefik.http.routers.hifth-tracker.entrypoints=websecure"
-      - "traefik.http.routers.hifth-tracker.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.hifth-tracker.middlewares=authelia@docker"
+      # Old tracker: hifth. now goes to Life Hub on CT110. Kept until removal; data stays.
+      - "traefik.enable=false"
     networks:
       - proxy
     restart: unless-stopped

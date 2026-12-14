@@ -11,6 +11,15 @@ http:
         - authelia@docker
       tls:
         certResolver: letsencrypt
+    hifth:
+      rule: "Host(`hifth.{{ vault_domain }}`)"
+      entrypoints:
+        - websecure
+      service: lifehub
+      middlewares:
+        - authelia@docker
+      tls:
+        certResolver: letsencrypt
 
   services:
     lifehub:
