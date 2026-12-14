@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from fastapi.staticfiles import StaticFiles
 
-from . import gcal, home
+from . import gcal, hifth, home
 from .database import Base, Checkin, Event, SessionLocal, engine
 
 
@@ -30,6 +30,7 @@ async def lifespan(app):
 
 app = FastAPI(title="Life Hub", lifespan=lifespan)
 app.include_router(home.router)
+app.include_router(hifth.router)
 app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 
@@ -85,6 +86,11 @@ def list_checkins():
         rows = db.query(Checkin).order_by(Checkin.id.desc()).limit(26).all()
         return [{"week_of": r.week_of.isoformat(), "done": r.done, "quran": r.quran,
                  "passed": r.passed, "rating": r.rating} for r in rows]
+
+
+@app.get("/hifth", include_in_schema=False)
+def hifth_page():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "static", "hifth.html"))
 
 
 @app.get("/", include_in_schema=False)

@@ -36,3 +36,17 @@ class Reminder(Base):
     title = Column(String, nullable=False)
     due_at = Column(DateTime)  # local wall-clock time (America/New_York)
     done = Column(Boolean, nullable=False, default=False)
+
+
+class HifthEntry(Base):
+    __tablename__ = "hifth_entries"
+    id = Column(String, primary_key=True)  # kept from the old tracker on import
+    date = Column(Date, nullable=False, index=True)
+    newStatus = Column(String, nullable=False, default="")
+    newNext = Column(Text, nullable=False, default="")
+    wajhStatus = Column(String, nullable=False, default="")
+    wajhNext = Column(Text, nullable=False, default="")
+    reviewStatus = Column(String, nullable=False, default="")
+    reviewNext = Column(Text, nullable=False, default="")
+    comments = Column(Text, nullable=False, default="")
+    deleted = Column(Boolean, nullable=False, default=False)

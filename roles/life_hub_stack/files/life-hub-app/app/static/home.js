@@ -3,7 +3,7 @@ const tm=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const day=d=>d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
 function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e}
 const empty=t=>el('p','soft',t);
-for(const [id,sub] of [['nh','hifth'],['nr','receipts']]) $(id).href=location.protocol+'//'+location.hostname.replace(/^hub\./,sub+'.');
+for(const [id,sub] of [['nr','receipts']]) $(id).href=location.protocol+'//'+location.hostname.replace(/^hub\./,sub+'.');
 let editing=null, wholeWeek=false;
 const isDue=e=>/\bdue\b/i.test(e.title);
 const dueRow=e=>el('div','item',el('span','',e.title,el('small','soft',D(e.start).toDateString()===new Date().toDateString()?'Today':day(D(e.start)))));
@@ -51,4 +51,10 @@ $('add').onclick=()=>{const title=$('title').value.trim();if(!title)return $('ti
   act(async()=>{await api('/api/reminders'+(editing?'/'+editing:''),editing?'PUT':'POST',{title,due_at:$('when').value||null});reset()})};
 $('cancel').onclick=reset;
 $('sync').onclick=()=>act(()=>api('/api/sync','POST'));
-load();setInterval(load,60000);
+async function hifth(){
+  try{const h=await api('/api/hifth?month='+new Date().toLocaleDateString('en-CA').slice(0,7));
+    const n=v=>h.flatMap(e=>[e.newStatus,e.wajhStatus,e.reviewStatus]).filter(x=>x===v).length;
+    $('hifth').textContent=new Set(h.map(e=>e.date)).size+' days logged. '+n('passed')+' passed, '+n('weak')+' weak, '+n('failed')+' failed.';
+  }catch(e){$('hifth').textContent='Couldn’t load Hifth.'}
+}
+hifth();load();setInterval(load,60000);

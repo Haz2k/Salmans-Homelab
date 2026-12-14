@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hifth</title>
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="/static/ui.css">
+</head><body>
+<nav aria-label="Apps"><a href="/">Home</a><a href="/hifth" aria-current="page">Hifth</a><a id="nr">Receipts</a></nav>
+<main>
+<header><h1>Hifth</h1><p class="soft" id="st" role="status"></p></header>
+<section class="card"><h2 id="formTitle">New entry</h2>
+<label>Date<input type="date" id="date"></label><div id="sections"></div>
+<label>Notes<input id="comments"></label>
+<button class="primary" id="save">Save entry</button> <button id="fresh">New entry</button> <button id="del" hidden>Delete</button></section>
+<section class="card"><h2><button id="prev" aria-label="Previous month">‹</button> <span id="month"></span> <button id="next" aria-label="Next month">›</button></h2>
+<p id="stats"></p><div class="chart" id="chart"></div><div id="list"></div></section>
+<section class="card wide"><h2>Import from the old tracker</h2><p class="soft">Choose the data file saved from the old site. Running it again is safe.</p>
+<input type="file" id="file" accept=".json,application/json"><p id="result" role="status"></p></section>
+</main>
+<script src="/static/hifth.js"></script>
+</body></html>
