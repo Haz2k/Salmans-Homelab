@@ -1,6 +1,6 @@
 import os
 
-from sqlalchemy import Boolean, Column, Date, DateTime, Integer, String, Text, create_engine, func
+from sqlalchemy import Boolean, Column, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint, create_engine, func
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
@@ -50,3 +50,48 @@ class HifthEntry(Base):
     reviewNext = Column(Text, nullable=False, default="")
     comments = Column(Text, nullable=False, default="")
     deleted = Column(Boolean, nullable=False, default=False)
+
+
+class LedgerReceipt(Base):
+    __tablename__ = "ledger_receipts"
+    id = Column(String, primary_key=True)
+    filename = Column(String, nullable=False)
+    file_path = Column(String, nullable=False, default="")
+    sha256 = Column(String, unique=True)  # duplicate check
+    old_id = Column(String, unique=True)  # id in the old Ledger, for safe re-import
+    source = Column(String, nullable=False, default="web")
+    merchant = Column(String)
+    purchase_date = Column(Date)
+    subtotal = Column(Numeric(10, 2))
+    tax = Column(Numeric(10, 2))
+    total = Column(Numeric(10, 2))
+    status = Column(String, nullable=False, default="processing")  # processing, ready, failed
+    error = Column(Text)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    deleted_at = Column(DateTime(timezone=True))  # trash
+
+
+class LedgerItem(Base):
+    __tablename__ = "ledger_items"
+    id = Column(Integer, primary_key=True)
+    receipt_id = Column(String, ForeignKey("ledger_receipts.id"), nullable=False, index=True)
+    description = Column(String, nullable=False)
+    quantity = Column(Numeric(10, 2), nullable=False, default=1)
+    price = Column(Numeric(10, 2), nullable=False)
+    tag = Column(String, nullable=False, default="unsure")  # business, personal, unsure
+    tag_by = Column(String, nullable=False, default="rule")  # rule, learned, you
+    deleted_at = Column(DateTime(timezone=True))
+
+
+class LedgerWord(Base):
+    __tablename__ = "ledger_words"
+    __table_args__ = (UniqueConstraint("kind", "word"),)
+    id = Column(Integer, primary_key=True)
+    kind = Column(String, nullable=False)  # business or personal
+    word = Column(String, nullable=False)
+
+
+class LedgerLearned(Base):
+    __tablename__ = "ledger_learned"
+    norm = Column(String, primary_key=True)
+    tag = Column(String, nullable=False)

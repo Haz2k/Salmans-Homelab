@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from fastapi.staticfiles import StaticFiles
 
-from . import gcal, hifth, home
+from . import gcal, hifth, home, ledger
 from .database import Base, Checkin, Event, SessionLocal, engine
 
 
@@ -24,6 +24,7 @@ def _loop():
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
+    ledger.seed()
     threading.Thread(target=_loop, daemon=True).start()
     yield
 
@@ -31,6 +32,7 @@ async def lifespan(app):
 app = FastAPI(title="Life Hub", lifespan=lifespan)
 app.include_router(home.router)
 app.include_router(hifth.router)
+app.include_router(ledger.router)
 app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 
@@ -86,6 +88,11 @@ def list_checkins():
         rows = db.query(Checkin).order_by(Checkin.id.desc()).limit(26).all()
         return [{"week_of": r.week_of.isoformat(), "done": r.done, "quran": r.quran,
                  "passed": r.passed, "rating": r.rating} for r in rows]
+
+
+@app.get("/receipts", include_in_schema=False)
+def receipts_page():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "static", "ledger.html"))
 
 
 @app.get("/hifth", include_in_schema=False)

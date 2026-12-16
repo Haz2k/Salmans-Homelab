@@ -10,6 +10,7 @@
     - /opt/life_hub_stack
     - /opt/life_hub_stack/app
     - /opt/life_hub_stack/postgres
+    - /opt/life_hub_stack/receipts
 
 - name: Copy app source
   ansible.builtin.copy:

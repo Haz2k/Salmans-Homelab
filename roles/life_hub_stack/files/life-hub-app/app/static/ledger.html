@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Receipts</title>
+<link rel="manifest" href="/static/manifest-receipts.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="/static/ui.css">
+</head><body>
+<nav aria-label="Apps"><a id="nh" href="/">Home</a><a id="nf" href="/hifth">Hifth</a><a href="/receipts" aria-current="page">Receipts</a></nav>
+<main>
+<header><h1>Receipts</h1><p class="soft" id="st" role="status"></p></header>
+<section class="card"><h2><button id="prev" aria-label="Previous month">‹</button> <span id="month"></span> <button id="next" aria-label="Next month">›</button></h2>
+<p class="soft">Business total</p><p class="big" id="total"></p><p id="waiting" class="soft"></p>
+<p><button class="primary" id="addbtn" type="button">Add receipts</button>
+<input type="file" id="file" accept="image/*,.pdf" multiple hidden> <a id="csv"><button type="button">Export CSV</button></a></p></section>
+<section class="card" id="review" hidden><h2>Is this for the business?</h2><p><b id="rv"></b></p><p class="soft" id="rvinfo"></p>
+<div class="seg" style="grid-template-columns:1fr 1fr"><button class="primary" id="yes">Yes, business</button><button id="no">No, personal</button></div><p class="soft" id="rvcount"></p></section>
+<section class="card" id="attn" hidden><h2>Needs attention</h2><div id="attnlist"></div></section>
+<section class="card wide"><h2>Business expenses</h2><div id="list"></div></section>
+<section class="card"><h2>Word lists</h2><p class="soft">Items with a business word are counted. Personal words are left out. Anything else waits for your answer.</p>
+<h3>Business</h3><div id="wb"></div><p><input id="nb" placeholder="Add a business word" aria-label="Add a business word"></p>
+<h3>Personal</h3><div id="wp"></div><p><input id="np" placeholder="Add a personal word" aria-label="Add a personal word"></p></section>
+<section class="card"><details><summary>Hidden personal items</summary><div id="pers"></div></details>
+<details><summary>Trash</summary><div id="trash"></div></details>
+<details><summary>Bring over the old Ledger</summary><p class="soft">Copies your receipts and checks that the totals match. Safe to run again.</p><button id="imp">Import old receipts</button><p id="impres" role="status"></p></details></section>
+</main>
+<script src="/static/ledger.js"></script>
+</body></html>
