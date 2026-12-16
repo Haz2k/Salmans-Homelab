@@ -147,15 +147,27 @@ def upload(files: list[UploadFile], background: BackgroundTasks, source: str = "
         digest = hashlib.sha256(data).hexdigest()
         with SessionLocal.begin() as db:
             if db.query(LedgerReceipt).filter_by(sha256=digest).first():
-                out.append({"filename": f.filename, "result": "duplicate"})
+                out.append({"filename": f.filename, "result": "duplicate", "id": db.query(LedgerReceipt).filter_by(sha256=digest).first().id})
                 continue
             rid = str(uuid.uuid4())
             path = os.path.join(DATA_DIR, rid + (os.path.splitext(f.filename or "")[1].lower() or ".jpg"))
             open(path, "wb").write(data)
             db.add(LedgerReceipt(id=rid, filename=f.filename or rid, file_path=path, sha256=digest, source=source))
         background.add_task(process, rid)
-        out.append({"filename": f.filename, "result": "uploaded"})
+        out.append({"filename": f.filename, "result": "uploaded", "id": rid})
     return out
+
+
+@router.get("/receipts/{rid}/status")
+def status(rid: str):
+    with SessionLocal() as db:
+        r = db.get(LedgerReceipt, rid)
+        if not r:
+            raise HTTPException(404)
+        items = db.query(LedgerItem).filter_by(receipt_id=rid).filter(LedgerItem.deleted_at.is_(None)).order_by(LedgerItem.id).all()
+        return {"status": r.status, "error": r.error, "filename": r.filename, "merchant": r.merchant, "date": str(_when(r) or ""),
+                "total": float(r.total) if r.total is not None else None, "tax": float(r.tax) if r.tax is not None else None,
+                "items": [{"description": i.description, "price": float(i.price), "tag": i.tag} for i in items]}
 
 
 @router.post("/receipts/{rid}/retry")
