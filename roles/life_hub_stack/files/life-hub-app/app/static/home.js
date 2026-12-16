@@ -3,7 +3,7 @@ const tm=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const day=d=>d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
 function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e}
 const empty=t=>el('p','soft',t);
-for(const [id,sub] of [['nr','receipts']]) $(id).href=location.protocol+'//'+location.hostname.replace(/^hub\./,sub+'.');
+$('nr').href='/receipts';
 let editing=null, wholeWeek=false;
 const isDue=e=>/\bdue\b/i.test(e.title);
 const dueRow=e=>el('div','item',el('span','',e.title,el('small','soft',D(e.start).toDateString()===new Date().toDateString()?'Today':day(D(e.start)))));
@@ -57,4 +57,9 @@ async function hifth(){
     $('hifth').textContent=new Set(h.map(e=>e.date)).size+' days logged. '+n('passed')+' passed, '+n('weak')+' weak, '+n('failed')+' failed.';
   }catch(e){$('hifth').textContent='Couldn’t load Hifth.'}
 }
-hifth();load();setInterval(load,60000);
+async function spend(){
+  try{const s=await api('/api/ledger/summary?month='+new Date().toLocaleDateString('en-CA').slice(0,7));
+    $('spend').textContent='Business spend this month: '+s.business_total.toLocaleString('en-US',{style:'currency',currency:'USD'})+(s.waiting?'. '+s.waiting+' to review.':'.');
+  }catch(e){$('spend').textContent='Couldn’t load spend.'}
+}
+hifth();spend();load();setInterval(load,60000);

@@ -4,7 +4,7 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const nice=d=>new Date(d+'T12:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
 const SECTIONS=[['new','New'],['wajh','Wajh'],['review','Review']], STATUSES=[['passed','Passed','p'],['weak','Weak','w'],['failed','Failed','f']];
 const site=s=>location.protocol+'//'+location.hostname.replace(/^(hub|hifth)\./,s+'.');
-$('nr').href=site('receipts');
+$('nr').href=location.hostname.startsWith('hub.')?'/receipts':site('receipts');
 if(location.hostname.startsWith('hifth.'))$('nh').href=site('hub');
 let month=today().slice(0,7), id=null, status={}, rows=[];
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="/static/ui.css">
 </head><body>
-<nav aria-label="Apps"><a href="/" aria-current="page">Home</a><a href="/hifth">Hifth</a><a id="nr">Receipts</a></nav>
+<nav aria-label="Apps"><a href="/" aria-current="page">Home</a><a href="/hifth">Hifth</a><a id="nr" href="/receipts">Receipts</a></nav>
 <main>
 <header><h1 id="date"></h1><p class="soft"><span id="st"></span> <button id="sync">Sync now</button></p></header>
 <section class="card"><h2>Today</h2><ul class="rail" id="today"></ul></section>
@@ -15,7 +15,7 @@
 <p><input id="title" aria-label="Reminder" placeholder="New task or reminder" maxlength="200"><input id="when" type="datetime-local" aria-label="Due (optional)">
 <button class="primary" id="add">Add reminder</button> <button id="cancel" hidden>Cancel</button></p></section>
 <section class="card"><h2>Upcoming</h2><div id="week"></div></section>
-<section class="card"><h2>Hifth this month</h2><p id="hifth"></p><p><a href="/hifth">Log today</a></p><p class="soft">Business spend appears here when Ledger v2 is built.</p></section>
+<section class="card"><h2>Hifth and spend</h2><p id="hifth"></p><p><a href="/hifth">Log today</a></p><p id="spend"></p><p><a href="/receipts">Open receipts</a></p></section>
 <section class="card wide"><h2>Check-ins</h2><div id="ck"></div></section>
 </main>
 <script src="/static/home.js"></script>
